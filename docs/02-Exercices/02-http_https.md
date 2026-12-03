@@ -94,7 +94,7 @@ envoyés.
 1. Lancez Wireshark.
 1. Sélectionnez l'interface réseau utilisée pour accéder à Internet (Wi-Fi ou Ethernet).
 1. Démarrez une capture.
-1. Consultez la page web via la commande `curl -4 --http1.1 "http://neverssl.com/?nom=Martin&ville=Mons"`
+1. Consultez la page web via la commande `curl -4 --http1.1 "http://httpbin.org/?nom=Martin&ville=Mons"`
 1. Attendez que la page soit complètement chargée.
 1. Arrêtez la capture Wireshark.
 
