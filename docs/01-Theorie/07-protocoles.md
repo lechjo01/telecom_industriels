@@ -763,8 +763,6 @@ Plutôt que de s'opposer, les technologies étudiées dans ce cours se répartis
 | **PROFINET** | **Atelier moderne** (API ↔ Axes, robots, E/S) | **Ethernet** IEEE 802.3 (100 Ω) — **Étoile / Anneau** | **IO Controller – IO Device** (*EtherType* `0x8892`) | **100 Mbit/s – 1 Gbit/s** (**Déterministe** RT / **Isochrone** IRT) | Court-circuite TCP/IP pour le temps réel (< 1 ms), diagnostic IP simultané. |
 | **OPC UA** | **Usine 4.0 / IT** (API ↔ MES / Cloud) | **Ethernet** / Réseaux IP — **Étoile / Routé** | **Client – Serveur** ou **Pub/Sub** | Dépend du réseau IP (orienté données structurées) | **Interopérabilité** totale, données auto-décrites (unités), **cybersécurité** native. |
 
----
-
 ### Comment ces protocoles cohabitent-ils dans une usine moderne ?
 
 Dans une installation industrielle actuelle, il est tout à fait courant de voir **3 ou 4 de ces protocoles fonctionner ensemble** en cascade :
