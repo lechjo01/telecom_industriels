@@ -11,6 +11,8 @@ Pour bien comprendre les échanges de données sur un réseau industriel, il est
 * **Le variateur de vitesse (ou *drive*)** : C'est un équipement d'électronique de puissance (onduleur/redresseur) chargé de piloter précisément la vitesse, le couple ou la position d'un moteur électrique. Sur le réseau, il reçoit des consignes de l'automate (ex. : « tourner à 1500 tr/min ») et lui renvoie ses mesures (courant consommé, température, défauts).
 * **L'IHM (Interface Homme-Machine)** : C'est l'écran tactile local situé directement sur la machine. Il permet à l'opérateur de démarrer ou d'arrêter le cycle, de modifier des paramètres (ex. : température cible) et de visualiser les alarmes immédiates.
 * **Le système de supervision (SCADA)** : C'est un logiciel centralisé (exécuté sur un PC ou un serveur en salle de contrôle) qui surveille et pilote l'ensemble d'une usine ou d'une ligne de production complète.
+* **Le MES (*Manufacturing Execution System*)** : C'est le logiciel de gestion de la production situé entre l'atelier (automates) et la gestion d'entreprise (ERP). Il assure la traçabilité des produits, le suivi des ordres de fabrication, le contrôle qualité et le calcul de la performance des machines en temps réel.
+
 
 ### Modèles et modes de communication
 
@@ -721,7 +723,7 @@ Les anciens protocoles industriels (Modbus TCP, PROFIBUS) ne possédaient aucun 
 - **Signature des messages** pour garantir que les consignes n'ont pas été altérées.
 - **Gestion fine des droits d'accès** (lecture seule pour un opérateur, écriture autorisée pour la maintenance).
 
-*Architecture :* OPC UA fonctionne principalement en mode **Client-Serveur** sur TCP/IP, mais propose également un mode **Publish/Subscribe (PubSub)** permettant de diffuser efficacement des données vers le Cloud (via MQTT ou UDP) ou d'atteindre des performances temps réel avec *Ethernet TSN*.
+*Architecture :* OPC UA fonctionne principalement en mode **Client-Serveur** sur TCP/IP, mais propose également un mode **Publish/Subscribe (PubSub)** permettant de diffuser efficacement des données vers le Cloud (via MQTT ou UDP) ou d'atteindre des performances temps réel avec **Ethernet TSN** (*Time-Sensitive Networking*, une évolution déterministe de l'Ethernet standard).
 
 ### IO-Link : la communication point-à-point avec le terrain
 
@@ -750,13 +752,13 @@ IO-Link n'est **pas un bus de terrain ni un réseau Ethernet** : chaque capteur 
 :::
 
 
-## Vue d'ensemble : les protocoles dans l'architecture de l'usine
+## Vue d'ensemble : la pyramide des communications dans l'usine
 
-Plutôt que de s'opposer, les technologies étudiées dans ce cours se répartissent sur les différents étages de l'architecture industrielle : du câblage direct du capteur jusqu'aux serveurs informatiques de l'entreprise.
+Le tableau comparatif précédent opposait les **bus de terrain et réseaux de contrôle** utilisés au cœur des machines. En intégrant désormais **IO-Link** (au plus près du capteur) et **OPC UA** (vers les serveurs informatiques), on obtient une vision complète de la chaîne de communication industrielle, structurée par niveaux :
 
 | Technologie | Niveau / Rôle | Support physique & Topologie | Architecture & Accès | Débit & Temps réel | Points forts clés |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **IO-Link** | **Terrain ultime** (Capteur ↔ Maître) | Câble 3 fils non blindé (24 V, max 20 m) — **Point-à-point** | Maître – Esclave (scrutation cyclique) | Jusqu'à **230,4 kbit/s** (cyclique ~2 ms) | Câblage standard M12 économique, diagnostic capteur, fichiers **IODD**. |
+| **IO-Link** | **Terrain ultime** (Capteur ↔ Maître) | Câble 3 fils non blindé (24 V, max 20 m) — **Point-à-point** | Maître – Esclave (scrutation cyclique) | Jusqu'à **230,4 kbit/s** (cyclique ~2 ms selon taille des données) | Câblage standard M12 économique, diagnostic capteur, fichiers **IODD**. |
 | **CANopen** | **Machine / Embarqué** (Cartes, axes, capteurs) | Paire différentielle CAN (120 Ω) — **Bus** | **Multi-maître** (arbitrage par priorité) | Jusqu'à **1 Mbit/s** (événementiel très réactif) | Faible coût matériel (intégré aux µC), **Dictionnaire d'objets** normalisé. |
 | **PROFIBUS DP** | **Atelier / Ligne** (API ↔ Périphériques) | Paire différentielle **RS-485** (150 Ω) — **Bus** | **Maître – Esclave** (scrutation cyclique) | Jusqu'à **12 Mbit/s** (déterministe cyclique) | Longues distances, trames jusqu'à 244 octets, fichiers **GSD**. |
 | **Modbus TCP** | **Supervision / Mesure** (API ↔ SCADA / Compteurs) | **Ethernet** IEEE 802.3 (100 Ω) — **Étoile** | **Client – Serveur** (Port TCP 502) | **100 Mbit/s – 1 Gbit/s** (**Non déterministe**) | Simplicité universelle, ouvert, idéal pour comptage et supervision lente. |
