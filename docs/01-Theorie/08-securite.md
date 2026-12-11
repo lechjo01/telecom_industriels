@@ -67,7 +67,7 @@ On considère souvent à tort qu'un réseau industriel est protégé parce qu'il
 
 ## Architecture et principes de protection d'un réseau industriel
 
-Puisque les protocoles industriels historiques (**Modbus TCP**, **PROFINET RT**, **PROFIBUS**) n'intègrent ni authentification ni chiffrement par conception — toute personne ayant accès au câble peut lire les mesures ou forcer l'écriture d'une sortie — la sécurisation repose avant tout sur le **cloisonnement de l'architecture réseau** et le **filtrage strict des flux**.
+Puisque les protocoles industriels historiques (**Modbus TCP**, **PROFINET RT**, **PROFIBUS**) n'intègrent ni authentification ni chiffrement par conception - toute personne ayant accès au câble peut lire les mesures ou forcer l'écriture d'une sortie - la sécurisation repose avant tout sur le **cloisonnement de l'architecture réseau** et le **filtrage strict des flux**.
 
 ### Segmentation réseau : VLAN vs Sous-réseau IP
 
@@ -106,8 +106,8 @@ Supposons que le serveur SCADA (`192.168.20.10`) doive relever les mesures de l'
 | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
 | **1** | `192.168.20.10` (SCADA) | `192.168.10.50` (API) | `TCP / 502` | Lecture seule (`0x03`, `0x04`) | **AUTORISER** | Remontée des mesures vers la supervision. |
 | **2** | `192.168.20.10` (SCADA) | `192.168.10.50` (API) | `TCP / 502` | Écriture (`0x06`, `0x10`) | **BLOQUER** | Empêche un SCADA compromis de modifier les consignes. |
-| **3** | `10.10.0.0/16` (IT) | `192.168.10.0/24` (OT) | `Tous` | — | **BLOQUER** | Aucun accès direct autorisé depuis la bureautique. |
-| **4** | `Toutes` | `Toutes` | `Tous` | — | **BLOQUER** | Règle implicite de blocage par défaut (*Deny All*). |
+| **3** | `10.10.0.0/16` (IT) | `192.168.10.0/24` (OT) | `Tous` | - | **BLOQUER** | Aucun accès direct autorisé depuis la bureautique. |
+| **4** | `Toutes` | `Toutes` | `Tous` | - | **BLOQUER** | Règle implicite de blocage par défaut (*Deny All*). |
 
 :::tip Pourquoi ajouter parfois un « BLOQUER » explicite avant la fin ?
 En production, un ingénieur peut ajouter une règle **BLOQUER** explicite en tête de table (par exemple sur les codes d'écriture Modbus `0x06`/`0x10`) afin d'activer une **journalisation avec alerte** spécifique : si ce compteur s'incrémente, cela signifie qu'un équipement tente d'altérer les registres de l'automate.
@@ -117,7 +117,7 @@ En production, un ingénieur peut ajouter une règle **BLOQUER** explicite en t�
 
 Lorsque le réseau informatique de l'entreprise (**IT**, par exemple un logiciel MES ou ERP) doit récupérer les données de production de l'atelier (**OT**), **il ne faut jamais ouvrir de flux direct entre les deux mondes**, même à travers un pare-feu. On intercale alors une **DMZ industrielle**.
 
-Techniquement, une DMZ est un **VLAN et un sous-réseau IP dédiés** (ex. : `VLAN 99` — `172.16.99.0/24`), encadrés par deux interfaces pare-feu distinctes (ou deux pare-feu physiques). Elle héberge des **serveurs relais** (serveur OPC UA, serveur d'historisation de données, serveur de rebond pour la maintenance) qui rompent toute connexion directe :
+Techniquement, une DMZ est un **VLAN et un sous-réseau IP dédiés** (ex. : `VLAN 99` - `172.16.99.0/24`), encadrés par deux interfaces pare-feu distinctes (ou deux pare-feu physiques). Elle héberge des **serveurs relais** (serveur OPC UA, serveur d'historisation de données, serveur de rebond pour la maintenance) qui rompent toute connexion directe :
 
 ```mermaid
 flowchart TB
